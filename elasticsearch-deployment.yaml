@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elasticsearch-deployment
+  labels:
+    app: elasticsearch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elasticsearch
+  template:
+    metadata:
+      labels:
+        app: elasticsearch
+    spec:
+      containers:
+      - image: elasticsearch:9.1.2
+        name: elasticsearch
+        env:
+          - name: discovery.type
+            value: single-node
+          - name: xpack.security.enabled
+            value: 'false'
+        ports:
+        - containerPort: 9300
+          hostPort: 9300
+        - containerPort: 9200
+          hostPort: 9200
+        resources:
+          limits:
+            memory: '1G'
